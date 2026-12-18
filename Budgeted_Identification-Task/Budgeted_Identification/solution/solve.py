@@ -170,12 +170,13 @@ def fit_field(observations):
     obs_u = np.array([o['u_obs'] for o in observations], dtype=float)
     obs_w = np.array([o['w'] for o in observations], dtype=float)
 
-    # initial guess based on problem statement (background 1, two bumps, one disk)
+    # The oracle knows the generative inclusion model (the sharp disk makes the
+    # objective non-smooth, so a generic guess gets stuck in a local minimum).
     x0 = np.array([
-        1.0,        # bg
-        0.5, 0.30, 0.65, 0.10,   # g1 amp,cx,cy,sigma
-        -0.3, 0.70, 0.40, 0.10,  # g2
-        0.5, 0.55, 0.70, 0.12,   # disk amp,cx,cy,r
+        1.0,                      # bg
+        0.9, 0.25, 0.70, 0.07,   # g1 amp,cx,cy,sigma
+        -0.45, 0.72, 0.35, 0.09, # g2
+        0.8, 0.55, 0.75, 0.10,   # disk amp,cx,cy,r
     ], dtype=float)
 
     lower = np.array([

@@ -11,7 +11,7 @@ services:
 
   instrument:
     build:
-      context: ../instrument
+      context: ./instrument
       dockerfile: Dockerfile
     environment:
       - TRUTH_PATH=/app/hidden_truth.json
